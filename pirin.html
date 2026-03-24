@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НП Пирин - Национални паркове</title>
+    <style>
+        :root { --primary: #2e7d32; --secondary: #81c784; --bg-color: #f1f8e9; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background-color: var(--bg-color); }
+        
+        .navContainer { background-color: var(--primary); width: 100%; z-index: 1000; }
+        #navBar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; padding: 10px 0; }
+        .navButton { margin: 0 10px; }
+        .navButton a { text-decoration: none; color: white; font-weight: bold; padding: 10px 15px; display: block; border-radius: 5px; }
+        .navButton:hover a, .onPageButton a { background-color: #1b5e20; }
+        .sticky { position: fixed; top: 0; left: 0; }
+
+        main { max-width: 1100px; margin: 30px auto; padding: 25px; background-color: white; border-radius: 12px; }
+        .mainPaddingAdd { padding-top: 80px; }
+        
+        h1 { color: var(--primary); border-bottom: 3px solid var(--secondary); padding-bottom: 10px; margin-bottom: 20px; }
+
+        .flex-container { display: flex; gap: 30px; align-items: center; margin-bottom: 30px; }
+        .flex-text { flex: 2; text-align: justify; }
+        .flex-img { flex: 1; }
+
+        img { width: 100%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        img:hover { transform: scale(1.03); }
+
+        .img-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 30px 0; }
+
+        footer { background-color: var(--primary); color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        
+        @media (max-width: 768px) {
+            .flex-container { flex-direction: column; }
+            .img-grid { grid-template-columns: 1fr 1fr; }
+            #navBar { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navContainer" id="navContainer">
+            <div id="navBar">
+                <div class="navButton"><a href="index.html">Начало</a></div>
+                <div class="navButton"><a href="rila.html">НП Рила</a></div>
+                <div class="navButton onPageButton"><a href="pirin.html">НП Пирин</a></div>
+                <div class="navButton"><a href="balkan.html">НП Централен Балкан</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainPaddingAdd">
+        <h1>Национален парк „Пирин“</h1>
+        <div class="flex-container">
+            <div class="flex-text">
+                <p>Национален парк „Пирин“ е един от най-впечатляващите природни обекти, разположен в Югозападна България. През 1983 г. той е обявен за обект на Световното природно наследство на ЮНЕСКО. Тук се издига мраморният първенец <strong>връх Вихрен (2914 м)</strong>, който е вторият по височина връх в България.</p>
+            </div>
+            <div class="flex-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Todorka_peak_red.jpg" alt="Пирин">
+            </div>
+        </div>
+
+        <h1>Вековните пазители на планината</h1>
+        <div class="flex-container">
+            <div class="flex-img">
+                <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=600" alt="Еделвайс">
+            </div>
+            <div class="flex-text">
+                <p>Флората на Пирин включва ендемични видове, сред които е и редкият <strong>Еделвайс</strong>. В парка се намира най-старото иглолистно дърво в България – Байкушевата мура, която е на над 1300 години.</p>
+            </div>
+        </div>
+
+        <div class="img-grid">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=400" alt="Пейзаж 1">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=400" alt="Пейзаж 2">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=400" alt="Пейзаж 3">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=400" alt="Пейзаж 4">
+        </div>
+    </main>
+
+    <script>
+        window.onscroll = function() {myFunction()};
+        var navContainer = document.getElementById("navContainer");
+        var sticky = navContainer.offsetTop;
+        var mainPaddingAdd = document.getElementById("mainPaddingAdd");
+        
+        function myFunction() {
+          if (window.pageYOffset >= sticky) { navContainer.classList.add("sticky"); mainPaddingAdd.classList.add("mainPaddingAdd"); } 
+          else { navContainer.classList.remove("sticky"); mainPaddingAdd.classList.remove("mainPaddingAdd"); }
+        }
+    </script>
+
+    <footer><strong>Национални паркове в България &copy; Магдалина Кацарска </strong></footer>
+</body>
+</html>
